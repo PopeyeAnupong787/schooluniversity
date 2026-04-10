@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Management System</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header { text-align: center; color: white; margin-bottom: 30px; }
+    h1 { font-size: 2.5rem; margin-bottom: 10px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn { padding: 12px 24px; border: none; background: rgba(255,255,255,0.2); color: white; cursor: pointer; border-radius: 8px; font-size: 1rem; }
+    .tab-btn:hover, .tab-btn.active { background: white; color: #667eea; }
+    .card { background: white; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; color: #333; }
+    input, select { width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 1rem; }
+    input:focus { outline: none; border-color: #667eea; }
+    button.primary { background: #667eea; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem; width: 100%; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e0e0e0; }
+    th { background: #f5f5f5; }
+    .actions { display: flex; gap: 8px; }
+    .btn-sm { padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; }
+    .btn-edit { background: #4CAF50; color: white; }
+    .btn-delete { background: #f44336; color: white; }
+    .hidden { display: none; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 20px; }
+    .stat-card { background: white; padding: 20px; border-radius: 12px; text-align: center; }
+    .stat-number { font-size: 2.5rem; font-weight: bold; color: #667eea; }
+    .stat-label { color: #666; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header><h1>University Management System</h1></header>
+    <div class="stats">
+      <div class="stat-card"><div class="stat-number" id="studentCount">0</div><div class="stat-label">Students</div></div>
+      <div class="stat-card"><div class="stat-number" id="professorCount">0</div><div class="stat-label">Professors</div></div>
+      <div class="stat-card"><div class="stat-number" id="courseCount">0</div><div class="stat-label">Courses</div></div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('students')">Students</button>
+      <button class="tab-btn" onclick="showTab('professors')">Professors</button>
+      <button class="tab-btn" onclick="showTab('courses')">Courses</button>
+      <button class="tab-btn" onclick="showTab('enrollments')">Enrollments</button>
+    </div>
+    <div id="students" class="card">
+      <h2>Manage Students</h2>
+      <form id="studentForm" style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+        <div class="form-group"><label>Student ID</label><input type="text" id="studentId" required></div>
+        <div class="form-group"><label>First Name</label><input type="text" id="firstName" required></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="lastName" required></div>
+        <div class="form-group"><label>Email</label><input type="email" id="email" required></div>
+        <div class="form-group"><label>Phone</label><input type="text" id="phone"></div>
+        <div class="form-group"><label>Major</label><input type="text" id="major"></div>
+        <div class="form-group"><label>Year</label><input type="number" id="year" min="1" max="6" value="1"></div>
+        <button type="submit" class="primary" style="grid-column:1/-1">Save</button>
+      </form>
+      <table id="studentsTable"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Major</th><th>Year</th><th>Actions</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div id="professors" class="card hidden">
+      <h2>Manage Professors</h2>
+      <form id="professorForm" style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+        <div class="form-group"><label>Professor ID</label><input type="text" id="professorId" required></div>
+        <div class="form-group"><label>First Name</label><input type="text" id="profFirstName" required></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="profLastName" required></div>
+        <div class="form-group"><label>Email</label><input type="email" id="profEmail" required></div>
+        <div class="form-group"><label>Department</label><input type="text" id="department"></div>
+        <div class="form-group"><label>Title</label><input type="text" id="title"></div>
+        <button type="submit" class="primary" style="grid-column:1/-1">Save</button>
+      </form>
+      <table id="professorsTable"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Title</th><th>Actions</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div id="courses" class="card hidden">
+      <h2>Manage Courses</h2>
+      <form id="courseForm" style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+        <div class="form-group"><label>Course Code</label><input type="text" id="courseCode" required></div>
+        <div class="form-group"><label>Course Name</label><input type="text" id="courseName" required></div>
+        <div class="form-group"><label>Credits</label><input type="number" id="credits" min="1" max="6" value="3"></div>
+        <div class="form-group"><label>Semester</label><input type="text" id="semester"></div>
+        <div class="form-group"><label>Year</label><input type="number" id="courseYear"></div>
+        <div class="form-group"><label>Professor</label><select id="professorSelect"><option value="">Select Professor</option></select></div>
+        <button type="submit" class="primary" style="grid-column:1/-1">Save</button>
+      </form>
+      <table id="coursesTable"><thead><tr><th>Code</th><th>Name</th><th>Credits</th><th>Professor</th><th>Actions</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div id="enrollments" class="card hidden">
+      <h2>Enrollments</h2>
+      <form id="enrollmentForm" style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+        <div class="form-group"><label>Student</label><select id="enrollStudentSelect"><option value="">Select Student</option></select></div>
+        <div class="form-group"><label>Course</label><select id="enrollCourseSelect"><option value="">Select Course</option></select></div>
+        <button type="submit" class="primary" style="grid-column:1/-1">Enroll</button>
+      </form>
+      <table id="enrollmentsTable"><thead><tr><th>Student</th><th>Course</th><th>Status</th><th>Grade</th><th>Actions</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+  <script>
+    const API='http://localhost:3000/api';let editingId=null;
+    function showTab(id){document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.remove('hidden');event.target.classList.add('active');loadData();}
+    async function loadStats(){try{const[s,p,c]=await Promise.all([fetch(API+'/students').then(r=>r.json()),fetch(API+'/professors').then(r=>r.json()),fetch(API+'/courses').then(r=>r.json())]);document.getElementById('studentCount').textContent=s.length;document.getElementById('professorCount').textContent=p.length;document.getElementById('courseCount').textContent=c.length;}catch(e){console.error(e);}}
+    async function loadData(){loadStats();await loadStudents();await loadProfessors();await loadCourses();await loadEnrollments();}
+    async function loadStudents(){const res=await fetch(API+'/students');const data=await res.json();document.querySelector('#studentsTable tbody').innerHTML=data.map(s=>`<tr><td>${s.studentId}</td><td>${s.firstName} ${s.lastName}</td><td>${s.email}</td><td>${s.major||'-'}</td><td>${s.year}</td><td class="actions"><button class="btn-sm btn-edit" onclick="editStudent('${s.id}')">Edit</button><button class="btn-sm btn-delete" onclick="deleteStudent('${s.id}')">Delete</button></td></tr>`).join('');}
+    async function loadProfessors(){const res=await fetch(API+'/professors');const data=await res.json();document.querySelector('#professorsTable tbody').innerHTML=data.map(p=>`<tr><td>${p.professorId}</td><td>${p.firstName} ${p.lastName}</td><td>${p.email}</td><td>${p.department||'-'}</td><td>${p.title||'-'}</td><td class="actions"><button class="btn-sm btn-edit" onclick="editProfessor('${p.id}')">Edit</button><button class="btn-sm btn-delete" onclick="deleteProfessor('${p.id}')">Delete</button></td></tr>`).join('');document.getElementById('professorSelect').innerHTML='<option value="">Select Professor</option>'+data.map(p=>`<option value="${p.id}">${p.firstName} ${p.lastName}</option>`).join('');}
+    async function loadCourses(){const res=await fetch(API+'/courses');const data=await res.json();document.querySelector('#coursesTable tbody').innerHTML=data.map(c=>`<tr><td>${c.courseCode}</td><td>${c.name}</td><td>${c.credits}</td><td>${c.professor?c.professor.firstName+' '+c.professor.lastName:'-'}</td><td class="actions"><button class="btn-sm btn-edit" onclick="editCourse('${c.id}')">Edit</button><button class="btn-sm btn-delete" onclick="deleteCourse('${c.id}')">Delete</button></td></tr>`).join('');document.getElementById('enrollCourseSelect').innerHTML='<option value="">Select Course</option>'+data.map(c=>`<option value="${c.id}">${c.courseCode} - ${c.name}</option>`).join('');}
+    async function loadEnrollments(){const res=await fetch(API+'/students');const data=await res.json();const enrollments=data.flatMap(s=>s.enrollments.map(e=>({...e,studentName:s.firstName+' '+s.lastName})));document.querySelector('#enrollmentsTable tbody').innerHTML=enrollments.map(e=>`<tr><td>${e.studentName}</td><td>${e.course.courseCode} - ${e.course.name}</td><td>${e.status}</td><td>${e.grade||'-'}</td><td class="actions"><button class="btn-sm btn-delete" onclick="alert('Not implemented')">Delete</button></td></tr>`).join('');document.getElementById('enrollStudentSelect').innerHTML='<option value="">Select Student</option>'+data.map(s=>`<option value="${s.id}">${s.studentId} - ${s.firstName} ${s.lastName}</option>`).join('');}
+    document.getElementById('studentForm').onsubmit=async(e)=>{e.preventDefault();const data={studentId:document.getElementById('studentId').value,firstName:document.getElementById('firstName').value,lastName:document.getElementById('lastName').value,email:document.getElementById('email').value,phone:document.getElementById('phone').value,major:document.getElementById('major').value,year:parseInt(document.getElementById('year').value)};try{if(editingId){await fetch(API+'/students/'+editingId,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});}else{await fetch(API+'/students',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});}e.target.reset();editingId=null;loadData();}catch(err){alert('Error: '+err.message);}};
+    async function editStudent(id){const res=await fetch(API+'/students/'+id);const s=await res.json();document.getElementById('studentId').value=s.studentId;document.getElementById('firstName').value=s.firstName;document.getElementById('lastName').value=s.lastName;document.getElementById('email').value=s.email;document.getElementById('phone').value=s.phone||'';document.getElementById('major').value=s.major||'';document.getElementById('year').value=s.year;editingId=id;}
+    async function deleteStudent(id){if(confirm('Delete?')){await fetch(API+'/students/'+id,{method:'DELETE'});loadData();}}
+    document.getElementById('professorForm').onsubmit=async(e)=>{e.preventDefault();const data={professorId:document.getElementById('professorId').value,firstName:document.getElementById('profFirstName').value,lastName:document.getElementById('profLastName').value,email:document.getElementById('profEmail').value,department:document.getElementById('department').value,title:document.getElementById('title').value};try{await fetch(API+'/professors',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});e.target.reset();loadData();}catch(err){alert('Error: '+err.message);}};
+    async function deleteProfessor(id){if(confirm('Delete?')){await fetch(API+'/professors/'+id,{method:'DELETE'});loadData();}}
+    document.getElementById('courseForm').onsubmit=async(e)=>{e.preventDefault();const data={courseCode:document.getElementById('courseCode').value,name:document.getElementById('courseName').value,credits:parseInt(document.getElementById('credits').value),semester:document.getElementById('semester').value,year:parseInt(document.getElementById('courseYear').value)||new Date().getFullYear(),professorId:document.getElementById('professorSelect').value||null};try{await fetch(API+'/courses',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});e.target.reset();loadData();}catch(err){alert('Error: '+err.message);}};
+    async function deleteCourse(id){if(confirm('Delete?')){await fetch(API+'/courses/'+id,{method:'DELETE'});loadData();}}
+    document.getElementById('enrollmentForm').onsubmit=async(e)=>{e.preventDefault();const data={studentId:document.getElementById('enrollStudentSelect').value,courseId:document.getElementById('enrollCourseSelect').value};if(!data.studentId||!data.courseId){alert('Select student and course');return;}try{await fetch(API+'/enrollments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});e.target.reset();loadData();}catch(err){alert('Error: '+err.message);}};
+    loadData();
+  </script>
+</body>
+</html>

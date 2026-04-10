@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Student {
+  id          String   @id @default(uuid())
+  studentId   String   @unique
+  firstName   String
+  lastName    String
+  email       String   @unique
+  phone       String?
+  dateOfBirth DateTime?
+  major       String?
+  year        Int      @default(1)
+  gpa         Float?
+  enrollments Enrollment[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Professor {
+  id          String   @id @default(uuid())
+  professorId String   @unique
+  firstName   String
+  lastName    String
+  email       String   @unique
+  department  String?
+  title       String?
+  courses     Course[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Course {
+  id          String   @id @default(uuid())
+  courseCode  String   @unique
+  name        String
+  description String?
+  credits     Int      @default(3)
+  semester    String?
+  year        Int?
+  professorId String?
+  professor   Professor? @relation(fields: [professorId], references: [id])
+  enrollments Enrollment[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Enrollment {
+  id        String   @id @default(uuid())
+  studentId String
+  courseId  String
+  grade     String?
+  status    String   @default("enrolled")
+  student   Student  @relation(fields: [studentId], references: [id])
+  course    Course   @relation(fields: [courseId], references: [id])
+  enrolledAt DateTime @default(now())
+  @@unique([studentId, courseId])
+}
