@@ -1,0 +1,14 @@
+{
+  "name": "university-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "keywords": ["university", "management"],
+  "author": "",
+  "license": "MIT",
+  "description": "University Management System Backend"
+}
